@@ -1,0 +1,115 @@
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server cclicserver.iitm.ac.in
+<12 out of 35 licenses remain available>.
+Analysis initiated from SIMULIA established products
+Abaqus JOB W2_pulsed
+Abaqus 2021
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 0 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 30 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 60 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 90 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 120 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 150 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 180 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 210 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 240 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 270 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 300 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 330 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 360 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 390 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 420 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 450 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 480 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 510 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 540 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 570 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 600 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 630 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 660 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 690 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 720 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 750 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 780 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 810 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 840 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 870 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 900 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 930 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 960 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 990 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1020 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1050 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1080 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1110 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1140 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1170 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1200 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1230 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1260 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1290 seconds.
+"standard" license request queued for the License Server on cclicserver.iitm.ac.in. 
+Total time in queue: 1320 seconds.
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 5 tokens from Flexnet server cclicserver.iitm.ac.in.
+<51 out of 305 licenses remain available>.
+Begin Analysis Input File Processor
+11/27/2026 1:18:18 PM
+Run pre.exe
+11/27/2026 1:18:22 PM
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+11/27/2026 1:18:22 PM
+Run standard.exe
+11/27/2026 1:19:11 PM
+End Abaqus/Standard Analysis
+Begin SIM Wrap-up
+11/27/2026 1:19:13 PM
+Run SMASimUtility.exe
+11/27/2026 1:19:13 PM
+End SIM Wrap-up
+Abaqus JOB W2_pulsed COMPLETED
