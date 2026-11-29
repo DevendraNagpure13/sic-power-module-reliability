@@ -1,0 +1,52 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/CAE Release 2021 replay file
+# Internal Version: 2020_03_06-20.20.37 167380
+# Run by STU-MES on Fri Nov 27 15:03:04 2026
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+#: Executing "onCaeGraphicsStartup()" in the home directory ...
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(1.55729, 1.55556), width=229.233, 
+    height=154.311)
+session.viewports['Viewport: 1'].makeCurrent()
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+execfile('w2_pulsed_joule.py', __main__.__dict__)
+#: A new model database has been created.
+#: The model "Model-1" has been created.
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+#: The model "SiC_W2" has been created.
+#: Warning: Final translated position of instance 'BASEPLATE' has been modified due to preexisting constraints.
+#: Nodes: 1931, elements: 1820
+#: The model database has been saved to "d:\semiconductor\w5\sweep\pw_30W\W2_pulsed.cae".
+#: Solver exit code: 0
+#: Model: d:/semiconductor/w5/sweep/pw_30W/W2_pulsed.odb
+#: Number of Assemblies:         1
+#: Number of Assembly instances: 0
+#: Number of Part instances:     1
+#: Number of Meshes:             1
+#: Number of Element Sets:       11
+#: Number of Node Sets:          12
+#: Number of Steps:              3
+#: Simulated time 30.000 s of 30.0 s; using cycle 5
+#: {
+#:   "simulated_time_s": 30.0, 
+#:   "Tj_min_last_cycle_C": 25.0, 
+#:   "job_completed": true, 
+#:   "dTj_last_cycle_K": 24.046653747558594, 
+#:   "R_from_V_over_I_ohm": 0.00499562078713604, 
+#:   "P_expected_W": 30.0, 
+#:   "Tj_max_last_cycle_C": 49.046653747558594, 
+#:   "P_from_V_times_I_W": 29.97372472281624, 
+#:   "current_A": 77.45966692414834, 
+#:   "V_die_top_V": 0.3869591222509094, 
+#:   "R_die_set_ohm": 0.005, 
+#:   "cycle_used": 5
+#: }
+print 'RT script done'
+#: RT script done
