@@ -1,0 +1,245 @@
+{
+  "_units": "SI: m, W, K (temperatures in degC)",
+  "depth": 0.005,
+  "power_W": 50.0,
+  "T_cold_C": 25.0,
+  "uniform_width": false,
+  "_layers": "bottom to top; width is the FULL width, the model uses half-symmetry about x=0",
+  "layers": [
+    {
+      "name": "BASEPLATE",
+      "material": "Cu",
+      "width": 0.03,
+      "thick": 0.003,
+      "n_thru": 6
+    },
+    {
+      "name": "SOLDER",
+      "material": "SAC305",
+      "width": 0.02,
+      "thick": 0.0001,
+      "n_thru": 3
+    },
+    {
+      "name": "CU_BOTTOM",
+      "material": "Cu",
+      "width": 0.02,
+      "thick": 0.0003,
+      "n_thru": 3
+    },
+    {
+      "name": "CERAMIC",
+      "material": "Al2O3",
+      "width": 0.02,
+      "thick": 0.00038,
+      "n_thru": 3
+    },
+    {
+      "name": "CU_TOP",
+      "material": "Cu",
+      "width": 0.02,
+      "thick": 0.0003,
+      "n_thru": 3
+    },
+    {
+      "name": "DIE_ATTACH",
+      "material": "SAC305",
+      "width": 0.005,
+      "thick": 0.00015,
+      "n_thru": 3
+    },
+    {
+      "name": "DIE",
+      "material": "SiC",
+      "width": 0.005,
+      "thick": 0.0002,
+      "n_thru": 4
+    }
+  ],
+  "heated_layer": "DIE",
+  "_k": "thermal conductivity W/m/K at room temperature (temperature dependence added later)",
+  "materials": {
+    "SiC": {
+      "k": 370.0,
+      "rho": 3210,
+      "cp": 690,
+      "E": 410000000000.0,
+      "nu": 0.14,
+      "alpha": 4e-06
+    },
+    "SAC305": {
+      "k": 58.0,
+      "rho": 7400,
+      "cp": 220,
+      "sigma": 7700000.0,
+      "E": 50000000000.0,
+      "nu": 0.36,
+      "alpha": 2.1e-05,
+      "plastic": [
+        [
+          35000000.0,
+          0.0,
+          25
+        ],
+        [
+          45000000.0,
+          0.02,
+          25
+        ],
+        [
+          50000000.0,
+          0.1,
+          25
+        ],
+        [
+          18000000.0,
+          0.0,
+          125
+        ],
+        [
+          24000000.0,
+          0.02,
+          125
+        ],
+        [
+          27000000.0,
+          0.1,
+          125
+        ]
+      ],
+      "creep_hyperbolic_sine": [
+        277984.0,
+        2.447e-08,
+        6.41,
+        54200.0,
+        8.314
+      ]
+    },
+    "AgSinter": {
+      "k": 200.0,
+      "rho": 9000,
+      "cp": 235,
+      "sigma": 20000000.0,
+      "E": 20000000000.0,
+      "nu": 0.3,
+      "alpha": 1.9e-05
+    },
+    "Cu": {
+      "k": 390.0,
+      "rho": 8960,
+      "cp": 385,
+      "sigma": 58000000.0,
+      "E": 120000000000.0,
+      "nu": 0.34,
+      "alpha": 1.7e-05,
+      "plastic": [
+        [
+          70000000.0,
+          0.0,
+          25
+        ],
+        [
+          150000000.0,
+          0.02,
+          25
+        ],
+        [
+          200000000.0,
+          0.1,
+          25
+        ],
+        [
+          60000000.0,
+          0.0,
+          150
+        ],
+        [
+          130000000.0,
+          0.02,
+          150
+        ],
+        [
+          175000000.0,
+          0.1,
+          150
+        ]
+      ]
+    },
+    "Al2O3": {
+      "k": 24.0,
+      "rho": 3900,
+      "cp": 880,
+      "sigma": 1e-10,
+      "E": 370000000000.0,
+      "nu": 0.22,
+      "alpha": 7e-06
+    },
+    "AlN": {
+      "k": 170.0,
+      "rho": 3260,
+      "cp": 740,
+      "sigma": 1e-10,
+      "E": 320000000000.0,
+      "nu": 0.24,
+      "alpha": 4.5e-06
+    },
+    "AlSiC": {
+      "k": 180.0,
+      "rho": 3000,
+      "cp": 740,
+      "sigma": 3000000.0,
+      "E": 190000000000.0,
+      "nu": 0.24,
+      "alpha": 7.5e-06
+    },
+    "Si3N4": {
+      "k": 90.0,
+      "rho": 3220,
+      "cp": 680,
+      "sigma": 1e-10,
+      "E": 310000000000.0,
+      "nu": 0.27,
+      "alpha": 2.8e-06
+    }
+  },
+  "mesh_size_x": 0.0005,
+  "_sigma_note": "sigma = electrical conductivity S/m. The die's sigma is not used: W2 sets it so the die resistance equals R_die_ohm (on-state resistance).",
+  "electrical": {
+    "current_A": 100.0,
+    "R_die_ohm": 0.005,
+    "t_on_s": 2.0,
+    "t_off_s": 4.0,
+    "n_cycles": 5,
+    "ground_layer": "CU_TOP",
+    "max_inc_s": 0.05,
+    "output_interval_s": 0.1
+  },
+  "_plastic_note": "plastic = [true stress Pa, plastic strain, temperature C] rows, grouped by temperature. Cu and SAC305 values are PLACEHOLDERS from typical literature ranges: replace them with your own true stress vs plastic strain curves.",
+  "w3": {
+    "_mode": "uniform_dT = validation (uniform temperature rise, compare with w3_beam_check.py); from_w2 = read W2 temperatures",
+    "mode": "from_w2",
+    "dT_uniform_K": 100.0,
+    "plasticity": true,
+    "T_stress_free_C": 25.0,
+    "die_attach_band_m": 0.0005,
+    "max_inc_s": 0.1,
+    "validation_width_m": 0.04,
+    "validation_mesh_x_m": 0.0008,
+    "_validation_note": "uniform_dT mode ignores layer widths: every layer is validation_width wide, a long thin strip so beam theory applies (width/thickness ~ 9). Curvature is fitted over the central 40%.",
+    "creep": true,
+    "T_reflow_C": 217.0,
+    "reflow_cool_s": 600.0,
+    "room_dwell_s": 600.0,
+    "cetol": 0.0001,
+    "_reflow_note": "from_w2 mode: stack is stress free at T_reflow_C (solder solidification), cools to T_cold over reflow_cool_s, dwells room_dwell_s, then runs the W2 power cycles. Set T_reflow_C = T_stress_free_C to skip."
+  },
+  "_creep_note": "creep_hyperbolic_sine = Garofalo law [A 1/s, B 1/Pa, n, Q J/mol, R J/mol/K]: de/dt = A*sinh(B*q)^n*exp(-Q/(R*T)). SAC305-type constants from Schubert et al. (2003), widely used for SnAgCu solders.",
+  "mesh_refine": 2.0,
+  "_mesh_refine_note": "Mesh convergence (W4): 1.0 = base mesh; 2.0 halves element size in x and doubles elements through each layer. Use the SAME value for W2 and W3.",
+  "_w5_case": {
+    "id": "da_150um",
+    "variable": "da_thick",
+    "value": 0.00015,
+    "label": "die attach 150 um"
+  }
+}
