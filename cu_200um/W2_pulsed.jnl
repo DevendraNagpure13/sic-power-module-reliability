@@ -1,0 +1,269 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from job import *
+from sketch import *
+mdb.Model(modelType=STANDARD_EXPLICIT, name='SiC_W2')
+del mdb.models['Model-1']
+mdb.models['SiC_W2'].Material(name='Cu')
+mdb.models['SiC_W2'].materials['Cu'].Conductivity(table=((390.0, ), ))
+mdb.models['SiC_W2'].materials['Cu'].Density(table=((8960, ), ))
+mdb.models['SiC_W2'].materials['Cu'].SpecificHeat(table=((385, ), ))
+mdb.models['SiC_W2'].materials['Cu'].ElectricalConductivity(table=((58000000.0, 
+    ), ))
+mdb.models['SiC_W2'].HomogeneousSolidSection(material='Cu', name='Sec_Cu', 
+    thickness=0.005)
+mdb.models['SiC_W2'].Material(name='SAC305')
+mdb.models['SiC_W2'].materials['SAC305'].Conductivity(table=((58.0, ), ))
+mdb.models['SiC_W2'].materials['SAC305'].Density(table=((7400, ), ))
+mdb.models['SiC_W2'].materials['SAC305'].SpecificHeat(table=((220, ), ))
+mdb.models['SiC_W2'].materials['SAC305'].ElectricalConductivity(table=((
+    7700000.0, ), ))
+mdb.models['SiC_W2'].HomogeneousSolidSection(material='SAC305', name=
+    'Sec_SAC305', thickness=0.005)
+mdb.models['SiC_W2'].Material(name='Al2O3')
+mdb.models['SiC_W2'].materials['Al2O3'].Conductivity(table=((24.0, ), ))
+mdb.models['SiC_W2'].materials['Al2O3'].Density(table=((3900, ), ))
+mdb.models['SiC_W2'].materials['Al2O3'].SpecificHeat(table=((880, ), ))
+mdb.models['SiC_W2'].materials['Al2O3'].ElectricalConductivity(table=((1e-10, 
+    ), ))
+mdb.models['SiC_W2'].HomogeneousSolidSection(material='Al2O3', name='Sec_Al2O3'
+    , thickness=0.005)
+mdb.models['SiC_W2'].Material(name='SiC_DIE')
+mdb.models['SiC_W2'].materials['SiC_DIE'].Conductivity(table=((370.0, ), ))
+mdb.models['SiC_W2'].materials['SiC_DIE'].Density(table=((3210, ), ))
+mdb.models['SiC_W2'].materials['SiC_DIE'].SpecificHeat(table=((690, ), ))
+mdb.models['SiC_W2'].materials['SiC_DIE'].ElectricalConductivity(table=((
+    1600.0, ), ))
+mdb.models['SiC_W2'].HomogeneousSolidSection(material='SiC_DIE', name=
+    'Sec_SiC_DIE', thickness=0.005)
+mdb.models['SiC_W2'].rootAssembly.DatumCsysByDefault(CARTESIAN)
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_BASEPLATE', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_BASEPLATE'].rectangle(point1=(0.0, 0.0), 
+    point2=(0.015, 0.003))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='BASEPLATE', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['BASEPLATE'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_BASEPLATE'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='BASEPLATE', 
+    part=mdb.models['SiC_W2'].parts['BASEPLATE'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('BASEPLATE', ), 
+    vector=(0.0, 0.0, 0.0))
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_SOLDER', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_SOLDER'].rectangle(point1=(0.0, 0.0), point2=
+    (0.01, 0.0001))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='SOLDER', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['SOLDER'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_SOLDER'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='SOLDER', part=
+    mdb.models['SiC_W2'].parts['SOLDER'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('SOLDER', ), vector=(
+    0.0, 0.003, 0.0))
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_CU_BOTTOM', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_CU_BOTTOM'].rectangle(point1=(0.0, 0.0), 
+    point2=(0.01, 0.0002))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='CU_BOTTOM', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['CU_BOTTOM'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_CU_BOTTOM'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='CU_BOTTOM', 
+    part=mdb.models['SiC_W2'].parts['CU_BOTTOM'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('CU_BOTTOM', ), 
+    vector=(0.0, 0.0031, 0.0))
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_CERAMIC', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_CERAMIC'].rectangle(point1=(0.0, 0.0), 
+    point2=(0.01, 0.00038))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='CERAMIC', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['CERAMIC'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_CERAMIC'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='CERAMIC', part=
+    mdb.models['SiC_W2'].parts['CERAMIC'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('CERAMIC', ), vector=
+    (0.0, 0.0033, 0.0))
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_CU_TOP', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_CU_TOP'].rectangle(point1=(0.0, 0.0), point2=
+    (0.01, 0.0002))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='CU_TOP', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['CU_TOP'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_CU_TOP'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='CU_TOP', part=
+    mdb.models['SiC_W2'].parts['CU_TOP'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('CU_TOP', ), vector=(
+    0.0, 0.00368, 0.0))
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_DIE_ATTACH', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_DIE_ATTACH'].rectangle(point1=(0.0, 0.0), 
+    point2=(0.0025, 0.0001))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='DIE_ATTACH', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['DIE_ATTACH'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_DIE_ATTACH'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='DIE_ATTACH', 
+    part=mdb.models['SiC_W2'].parts['DIE_ATTACH'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('DIE_ATTACH', ), 
+    vector=(0.0, 0.00388, 0.0))
+mdb.models['SiC_W2'].ConstrainedSketch(name='sk_DIE', sheetSize=0.1)
+mdb.models['SiC_W2'].sketches['sk_DIE'].rectangle(point1=(0.0, 0.0), point2=(
+    0.0025, 0.0002))
+mdb.models['SiC_W2'].Part(dimensionality=TWO_D_PLANAR, name='DIE', type=
+    DEFORMABLE_BODY)
+mdb.models['SiC_W2'].parts['DIE'].BaseShell(sketch=
+    mdb.models['SiC_W2'].sketches['sk_DIE'])
+mdb.models['SiC_W2'].rootAssembly.Instance(dependent=ON, name='DIE', part=
+    mdb.models['SiC_W2'].parts['DIE'])
+mdb.models['SiC_W2'].rootAssembly.translate(instanceList=('DIE', ), vector=(
+    0.0, 0.00398, 0.0))
+mdb.models['SiC_W2'].rootAssembly.InstanceFromBooleanMerge(domain=GEOMETRY, 
+    instances=(mdb.models['SiC_W2'].rootAssembly.instances['BASEPLATE'], 
+    mdb.models['SiC_W2'].rootAssembly.instances['SOLDER'], 
+    mdb.models['SiC_W2'].rootAssembly.instances['CU_BOTTOM'], 
+    mdb.models['SiC_W2'].rootAssembly.instances['CERAMIC'], 
+    mdb.models['SiC_W2'].rootAssembly.instances['CU_TOP'], 
+    mdb.models['SiC_W2'].rootAssembly.instances['DIE_ATTACH'], 
+    mdb.models['SiC_W2'].rootAssembly.instances['DIE']), keepIntersections=ON, 
+    name='Stack', originalInstances=DELETE)
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#40 ]', ), ), name='BASEPLATE')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['BASEPLATE'], sectionName=
+    'Sec_Cu')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#20 ]', ), ), name='SOLDER')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['SOLDER'], sectionName=
+    'Sec_SAC305')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#10 ]', ), ), name='CU_BOTTOM')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['CU_BOTTOM'], sectionName=
+    'Sec_Cu')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#8 ]', ), ), name='CERAMIC')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['CERAMIC'], sectionName=
+    'Sec_Al2O3')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#4 ]', ), ), name='CU_TOP')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['CU_TOP'], sectionName='Sec_Cu')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#2 ]', ), ), name='DIE_ATTACH')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['DIE_ATTACH'], sectionName=
+    'Sec_SAC305')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces.getSequenceFromMask(mask=(
+    '[#1 ]', ), ), name='DIE')
+mdb.models['SiC_W2'].parts['Stack'].SectionAssignment(region=
+    mdb.models['SiC_W2'].parts['Stack'].sets['DIE'], sectionName='Sec_SiC_DIE')
+mdb.models['SiC_W2'].parts['Stack'].Set(faces=
+    mdb.models['SiC_W2'].parts['Stack'].faces, name='ALL')
+mdb.models['SiC_W2'].parts['Stack'].Set(name='TJ', vertices=
+    mdb.models['SiC_W2'].parts['Stack'].vertices.getSequenceFromMask(mask=(
+    '[#8 ]', ), ))
+mdb.models['SiC_W2'].parts['Stack'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.00025)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#200000 ]', ), ), number=12)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#800000 ]', ), ), number=12)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#40000 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#80000 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#8000 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#10000 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#1000 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#2000 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#100 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#400 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#20 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#40 ]', ), ), number=6)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#2 ]', ), ), number=8)
+mdb.models['SiC_W2'].parts['Stack'].seedEdgeByNumber(constraint=FINER, edges=
+    mdb.models['SiC_W2'].parts['Stack'].edges.getSequenceFromMask(mask=(
+    '[#8 ]', ), ), number=8)
+mdb.models['SiC_W2'].parts['Stack'].setMeshControls(elemShape=QUAD, regions=
+    mdb.models['SiC_W2'].parts['Stack'].faces, technique=STRUCTURED)
+mdb.models['SiC_W2'].parts['Stack'].setElementType(elemTypes=(ElemType(
+    elemCode=DC2D4E, elemLibrary=STANDARD), ), regions=(
+    mdb.models['SiC_W2'].parts['Stack'].faces, ))
+mdb.models['SiC_W2'].parts['Stack'].generateMesh()
+mdb.models['SiC_W2'].TabularAmplitude(data=((0.0, 0.0), (0.001, 1.0), (2.0, 
+    1.0), (2.001, 0.0), (6.0, 0.0), (6.001, 1.0), (8.0, 1.0), (8.001, 0.0), (
+    12.0, 0.0), (12.001, 1.0), (14.0, 1.0), (14.001, 0.0), (18.0, 0.0), (
+    18.001, 1.0), (20.0, 1.0), (20.001, 0.0), (24.0, 0.0), (24.001, 1.0), (
+    26.0, 1.0), (26.001, 0.0), (30.0, 0.0)), name='Pulse', smooth=
+    SOLVER_DEFAULT, timeSpan=STEP)
+mdb.models['SiC_W2'].CoupledThermalElectricStep(amplitude=RAMP, deltmx=10.0, 
+    initialInc=0.1, maxInc=30.0, maxNumInc=100000, minInc=1e-08, name='Cool', 
+    previous='Initial', response=TRANSIENT, timePeriod=600.0)
+mdb.models['SiC_W2'].CoupledThermalElectricStep(deltmx=10.0, initialInc=0.1, 
+    maxInc=60.0, maxNumInc=100000, minInc=1e-08, name='Dwell', previous='Cool', 
+    response=TRANSIENT, timePeriod=600.0)
+mdb.models['SiC_W2'].CoupledThermalElectricStep(deltmx=5.0, initialInc=0.0001, 
+    maxInc=0.05, maxNumInc=100000, minInc=1e-08, name='Pulses', previous=
+    'Dwell', response=TRANSIENT, timePeriod=30.0)
+mdb.models['SiC_W2'].Temperature(createStepName='Initial', distributionType=
+    UNIFORM, magnitudes=(217.0, ), name='T0', region=
+    mdb.models['SiC_W2'].rootAssembly.instances['Stack-1'].sets['ALL'])
+mdb.models['SiC_W2'].rootAssembly.Set(edges=
+    mdb.models['SiC_W2'].rootAssembly.instances['Stack-1'].edges.getSequenceFromMask(
+    mask=('[#100000 ]', ), ), name='COLD')
+mdb.models['SiC_W2'].TemperatureBC(createStepName='Cool', magnitude=25.0, name=
+    'ColdPlate', region=mdb.models['SiC_W2'].rootAssembly.sets['COLD'])
+mdb.models['SiC_W2'].rootAssembly.Surface(name='DIE_TOP', side1Edges=
+    mdb.models['SiC_W2'].rootAssembly.instances['Stack-1'].edges.getSequenceFromMask(
+    mask=('[#4 ]', ), ))
+mdb.models['SiC_W2'].SurfaceCurrent(amplitude='Pulse', createStepName='Pulses', 
+    magnitude=4000000.0, name='I_in', region=
+    mdb.models['SiC_W2'].rootAssembly.surfaces['DIE_TOP'])
+mdb.models['SiC_W2'].rootAssembly.Set(edges=
+    mdb.models['SiC_W2'].rootAssembly.instances['Stack-1'].edges.getSequenceFromMask(
+    mask=('[#100 ]', ), ), name='GROUND')
+mdb.models['SiC_W2'].ElectricPotentialBC(createStepName='Cool', magnitude=0.0, 
+    name='Ground', region=mdb.models['SiC_W2'].rootAssembly.sets['GROUND'])
+mdb.models['SiC_W2'].ElectricPotentialBC(createStepName='Cool', magnitude=0.0, 
+    name='GroundBase', region=mdb.models['SiC_W2'].rootAssembly.sets['COLD'])
+mdb.models['SiC_W2'].FieldOutputRequest(createStepName='Cool', name='F-TE', 
+    numIntervals=20, variables=('NT', 'EPOT', 'HFL', 'ECD'))
+mdb.models['SiC_W2'].fieldOutputRequests['F-TE'].setValuesInStep(stepName=
+    'Pulses', timeInterval=0.1)
+mdb.Job(model='SiC_W2', name='W2_pulsed', numCpus=1)
+# Save by STU-MES on 2026_11_27-14.53.51; build 2021 2020_03_06-20.20.37 167380
