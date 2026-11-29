@@ -1,0 +1,25 @@
+Abaqus License Manager checked out the following license:
+"cae" from Flexnet server cclicserver.iitm.ac.in
+<16 out of 35 licenses remain available>.
+Analysis initiated from SIMULIA established products
+Abaqus JOB W2_pulsed
+Abaqus 2021
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 5 tokens from Flexnet server cclicserver.iitm.ac.in.
+<50 out of 305 licenses remain available>.
+Begin Analysis Input File Processor
+11/27/2026 3:05:27 PM
+Run pre.exe
+11/27/2026 3:05:30 PM
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+11/27/2026 3:05:30 PM
+Run standard.exe
+11/27/2026 3:06:17 PM
+End Abaqus/Standard Analysis
+Begin SIM Wrap-up
+11/27/2026 3:06:17 PM
+Run SMASimUtility.exe
+11/27/2026 3:06:17 PM
+End SIM Wrap-up
+Abaqus JOB W2_pulsed COMPLETED
